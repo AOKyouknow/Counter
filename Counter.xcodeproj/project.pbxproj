@@ -62,15 +62,39 @@
 			children = (
 				00094F622FB7A353005CA892 /* AppDelegate.swift */,
 				00094F642FB7A353005CA892 /* SceneDelegate.swift */,
-				00094F662FB7A353005CA892 /* ViewController.swift */,
-				001DB1202FBA496300D9244E /* Constants.swift */,
-				00094F682FB7A353005CA892 /* Main.storyboard */,
 				00094F6E2FB7A354005CA892 /* Assets.xcassets */,
 				00094F702FB7A354005CA892 /* LaunchScreen.storyboard */,
 				00094F732FB7A354005CA892 /* Info.plist */,
 				00094F6B2FB7A353005CA892 /* Counter.xcdatamodeld */,
+				001DB1222FBCF5B700D9244E /* Model */,
+				001DB1232FBCF5CB00D9244E /* View */,
+				001DB1242FBCF5D500D9244E /* Controller */,
 			);
 			path = Counter;
+			sourceTree = "<group>";
+		};
+		001DB1222FBCF5B700D9244E /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				001DB1202FBA496300D9244E /* Constants.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		001DB1232FBCF5CB00D9244E /* View */ = {
+			isa = PBXGroup;
+			children = (
+				00094F682FB7A353005CA892 /* Main.storyboard */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		001DB1242FBCF5D500D9244E /* Controller */ = {
+			isa = PBXGroup;
+			children = (
+				00094F662FB7A353005CA892 /* ViewController.swift */,
+			);
+			path = Controller;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
