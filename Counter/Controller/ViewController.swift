@@ -7,18 +7,20 @@
 import Foundation
 import UIKit
 
-//ДОБАВИТЬ ЯТОБЫ ТЕКСТВЬЮ МАГНИТИЛСЯ КНИЗУ!!!!!!!!!!!
-protocol BuutonsForCounter{
-    
-    
+
+protocol ForCounter{
+    func counterPlus()
+    func counterMinus()
+    func counterRefresh()
+    func counterScoreDisplay()
+    func date() -> String
+    func textViewToBottom()
 }
 
 
-final class ViewController: UIViewController, BuutonsForCounter {
+final class ViewController: UIViewController {
     
-    //MARK: - variables
-    
-    static var counterScore = 0
+    var counterScore = 0
     
     @IBOutlet weak var textView: UITextView!
     @IBOutlet weak var counterLabel: UILabel!
@@ -27,15 +29,18 @@ final class ViewController: UIViewController, BuutonsForCounter {
         counterPlus()
         counterScoreDisplay()
         textView.text += "\(date()): \(K.plusTextView)\n"
+        textViewToBottom()
     }
     
     @IBAction func minusButtonTap(_ sender: Any) {
-        if ViewController.counterScore > 0 {
+        if  counterScore > 0 {
             counterMinus()
             counterScoreDisplay()
             textView.text += "\(date()): \(K.minusTextView)\n"
+            textViewToBottom()
         }else{
             textView.text += "\(date()): \(K.belowZero)\n"
+            textViewToBottom()
         }
     }
     
@@ -43,9 +48,8 @@ final class ViewController: UIViewController, BuutonsForCounter {
         counterRefresh()
         counterScoreDisplay()
         textView.text += "\(date()): \(K.refreshTextView)\n"
+        textViewToBottom()
     }
-    
-    //MARK: - functions
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -53,18 +57,23 @@ final class ViewController: UIViewController, BuutonsForCounter {
         counterLabel.text = String(K.counterZero)
         textView.text = K.startTextView
     }
+    
+    
+}
 
+
+extension ViewController:ForCounter{
     func counterPlus(){
-        ViewController.counterScore += K.counerStep
+        counterScore += K.counerStep
     }
     func counterMinus(){
-        ViewController.counterScore -= K.counerStep
+        counterScore -= K.counerStep
     }
     func counterRefresh(){
-        ViewController.counterScore = K.counterZero
+        counterScore = K.counterZero
     }
     func counterScoreDisplay(){
-        counterLabel.text = String(ViewController.counterScore)
+        counterLabel.text = String(counterScore)
     }
     func date() -> String{
         let date = Date()
@@ -73,5 +82,8 @@ final class ViewController: UIViewController, BuutonsForCounter {
         formatter.timeStyle = .short
         return formatter.string(from: date)
     }
+    func textViewToBottom(){
+        let bottom = NSRange(location: textView.text.count - 1, length: 1)
+        textView.scrollRangeToVisible(bottom)
+    }
 }
-
